@@ -1,0 +1,214 @@
+---
+import { X, ShoppingBag, Bike, Store, Banknote, ArrowRightLeft, Trash2 } from '@lucide/astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { STORE_INFO } from '../data/menu';
+---
+
+<!-- Toast notification -->
+<div id="app-toast" class="toast-pill" role="status" aria-live="polite" data-show="false">
+  Agregado al pedido
+</div>
+
+<!-- Sticky bottom floating cart trigger -->
+<div class="floating-cart-wrap" id="floating-cart-wrap" data-visible="false">
+  <button type="button" class="floating-cart-btn" id="btn-open-cart">
+    <span class="floating-cart-left">
+      <span class="floating-cart-count" id="floating-cart-count">0</span>
+      <ShoppingBag size={18} stroke-width={2.3} />
+      <span class="floating-cart-label">Ver tu pedido</span>
+    </span>
+    <span class="floating-cart-total" id="floating-cart-total">$0</span>
+  </button>
+</div>
+
+<!-- Dialog 1: Smart Customizer (Mitad y Mitad, Promo 5, Milanesas, Sandwiches, Pastas) -->
+<dialog
+  id="customizer-dialog"
+  class="app-dialog"
+  closedby="any"
+  aria-labelledby="customizer-title"
+>
+  <div class="dialog-shell">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="customizer-title">Personalizar</h2>
+      <button
+        type="button"
+        class="dialog-close-btn"
+        data-close-dialog="customizer-dialog"
+        aria-label="Cerrar ventana"
+      >
+        <X size={18} stroke-width={2.5} />
+      </button>
+    </div>
+    <form id="customizer-form" class="dialog-body"></form>
+    <div class="dialog-footer">
+      <button type="submit" form="customizer-form" class="btn-primary-block" id="customizer-submit-btn">
+        Agregar al pedido
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Dialog 2: Cart & WhatsApp Checkout -->
+<dialog
+  id="cart-dialog"
+  class="app-dialog"
+  closedby="any"
+  aria-labelledby="cart-dialog-title"
+>
+  <div class="dialog-shell">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="cart-dialog-title">Tu pedido en {STORE_INFO.name}</h2>
+      <button
+        type="button"
+        class="dialog-close-btn"
+        data-close-dialog="cart-dialog"
+        aria-label="Cerrar carrito"
+      >
+        <X size={18} stroke-width={2.5} />
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div id="cart-lines-container" class="cart-lines"></div>
+
+      <div id="cart-summary-container" class="cart-summary-box"></div>
+
+      <form id="checkout-form" style="display:grid; gap:14px;">
+        <div class="field-group">
+          <span class="field-label">¿Cómo recibís tu pedido?</span>
+          <div class="radio-pills">
+            <label class="radio-pill-label">
+              <input type="radio" name="deliveryMode" value="delivery" checked />
+              <Bike size={16} stroke-width={2.2} />
+              <span>Delivery</span>
+            </label>
+            <label class="radio-pill-label">
+              <input type="radio" name="deliveryMode" value="retiro" />
+              <Store size={16} stroke-width={2.2} />
+              <span>Retiro en local</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cust-name">Tu nombre *</label>
+          <input
+            type="text"
+            id="cust-name"
+            name="customerName"
+            class="form-input"
+            placeholder="Ej: Tomás"
+            required
+          />
+        </div>
+
+        <div id="delivery-address-fields" style="display:grid; gap:12px;">
+          <div class="field-group">
+            <label class="field-label" for="cust-address">Dirección de entrega (calle y altura) *</label>
+            <input
+              type="text"
+              id="cust-address"
+              name="address"
+              class="form-input"
+              placeholder="Ej: Tonelero 6520"
+            />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cust-address-extra">Piso / Depto / Entre calles (opcional)</label>
+            <input
+              type="text"
+              id="cust-address-extra"
+              name="addressExtra"
+              class="form-input"
+              placeholder="Ej: PB 2, entre Montiel y Guamini"
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Forma de pago</span>
+          <div class="radio-pills">
+            <label class="radio-pill-label">
+              <input type="radio" name="paymentMethod" value="Efectivo" checked />
+              <Banknote size={16} stroke-width={2.2} />
+              <span>Efectivo</span>
+            </label>
+            <label class="radio-pill-label">
+              <input type="radio" name="paymentMethod" value="Transferencia" />
+              <ArrowRightLeft size={16} stroke-width={2.2} />
+              <span>Transferencia</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group" id="cash-change-group">
+          <label class="field-label" for="cust-cash">¿Con cuánto abonás? (opcional, para llevar cambio)</label>
+          <input
+            type="text"
+            id="cust-cash"
+            name="cashAmount"
+            class="form-input"
+            placeholder="Ej: $50.000 o Cambio justo"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cust-notes">Aclaraciones para la cocina o el envío (opcional)</label>
+          <textarea
+            id="cust-notes"
+            name="notes"
+            rows="2"
+            class="form-textarea"
+            placeholder="Ej: La pizza bien cocida / El timbre no funciona..."
+          ></textarea>
+        </div>
+      </form>
+    </div>
+
+    <div class="dialog-footer" style="display:grid; gap:8px;">
+      <button type="submit" form="checkout-form" class="btn-whatsapp-block" id="btn-send-whatsapp">
+        <WhatsAppIcon size={20} />
+        <span>Enviar pedido por WhatsApp</span>
+      </button>
+      <button
+        type="button"
+        id="btn-clear-cart"
+        class="btn-clear-cart"
+      >
+        <Trash2 size={14} stroke-width={2.2} />
+        <span>Vaciar todo el pedido</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Dialog 3: Dish Photo Lightbox -->
+<dialog
+  id="photo-dialog"
+  class="app-dialog"
+  closedby="any"
+  aria-labelledby="photo-dialog-title"
+>
+  <div class="dialog-shell">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="photo-dialog-title">Plato de La Cautiva</h2>
+      <button
+        type="button"
+        class="dialog-close-btn"
+        data-close-dialog="photo-dialog"
+        aria-label="Cerrar foto"
+      >
+        <X size={18} stroke-width={2.5} />
+      </button>
+    </div>
+    <div class="dialog-body" style="padding:12px;">
+      <img
+        id="photo-dialog-img"
+        src="/images/milanesa-napolitana.jpg"
+        alt="Foto ampliada"
+        style="width:100%; height:auto; border-radius:14px;"
+      />
+    </div>
+  </div>
+</dialog>

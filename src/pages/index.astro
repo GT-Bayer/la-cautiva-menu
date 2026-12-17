@@ -1,0 +1,132 @@
+---
+import { Pizza, MapPin } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import HeroHeader from '../components/HeroHeader.astro';
+import StickyNav from '../components/StickyNav.astro';
+import PromoCard from '../components/PromoCard.astro';
+import EmpanadasBuilder from '../components/EmpanadasBuilder.astro';
+import MenuItemCard from '../components/MenuItemCard.astro';
+import DialogsAndCart from '../components/DialogsAndCart.astro';
+import { CATEGORIES, MENU_ITEMS, STORE_INFO } from '../data/menu';
+
+const sheetCsvUrl = import.meta.env.PUBLIC_GOOGLE_SHEET_CSV_URL ?? '';
+---
+
+<Layout>
+  <div data-sheet-csv-wrapper data-url={sheetCsvUrl} style="display:none;"></div>
+  <script is:inline define:vars={{ sheetCsvUrl }}>
+    if (sheetCsvUrl) {
+      document.body.setAttribute('data-sheet-csv-url', sheetCsvUrl);
+    }
+  </script>
+
+  <HeroHeader />
+  <StickyNav />
+
+  <main class="container menu-main">
+    {
+      CATEGORIES.map((cat) => {
+        const catItems = MENU_ITEMS.filter((i) => i.category === cat.id);
+
+        return (
+          <section class="menu-section" id={`sec-${cat.id}`} aria-labelledby={`heading-${cat.id}`}>
+            <div class="section-header">
+              <div class="section-title-row">
+                <h2 class="section-title" id={`heading-${cat.id}`}>
+                  {cat.label}
+                </h2>
+                <div class="section-line" aria-hidden="true" />
+              </div>
+              {cat.note && <p class="section-note">{cat.note}</p>}
+            </div>
+
+            {(cat.id === 'pizzas' || cat.id === 'fugazzetas') && (
+              <div class="half-banner">
+                <div class="half-banner-text">
+                  <h3 class="half-banner-heading">
+                    <Pizza size={19} stroke-width={2.3} />
+                    <span>¿Querés pedir Mitad y Mitad?</span>
+                  </h3>
+                  <p>
+                    Combiná dos variedades a tu gusto en tamaño Grande o Chica. El local te confirma el precio exacto por WhatsApp según la combinación.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="btn-half-open"
+                  data-open-half={cat.id}
+                >
+                  Armar Mitad y Mitad
+                </button>
+              </div>
+            )}
+
+            {cat.id === 'bebidas' && (
+              <div class="fridge-banner">
+                <img
+                  src="/images/bebidas-heladera.jpg"
+                  alt="Heladera de bebidas La Cautiva"
+                  width="116"
+                  height="152"
+                  loading="lazy"
+                />
+                <p>
+                  <strong>Salen bien frías de nuestra heladera</strong>
+                  Gaseosas línea Coca-Cola 1.75L y 600ml, aguas saborizadas Levité, agua mineral y cervezas en lata.
+                </p>
+              </div>
+            )}
+
+            {cat.id === 'promos' ? (
+              <div class="promos-grid">
+                {catItems.map((item) => (
+                  <PromoCard item={item} />
+                ))}
+              </div>
+            ) : cat.id === 'empanadas' ? (
+              <EmpanadasBuilder />
+            ) : (
+              <div class="items-grid">
+                {catItems.map((item) => (
+                  <MenuItemCard item={item} />
+                ))}
+              </div>
+            )}
+          </section>
+        );
+      })
+    }
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0 0 6px; font-size:1rem;">
+        <strong>{STORE_INFO.name}</strong> · {STORE_INFO.tagline}
+      </p>
+      <p class="footer-address">
+        <MapPin size={15} stroke-width={2.2} />
+        <span>{STORE_INFO.address}, {STORE_INFO.neighborhood}</span>
+      </p>
+      <p style="margin:0 0 4px;">{STORE_INFO.hoursSummary.monSat}</p>
+      <p style="margin:0;">{STORE_INFO.hoursSummary.sunday}</p>
+
+      <div class="footer-links">
+        <a href={STORE_INFO.mapsUrl} target="_blank" rel="noopener noreferrer">
+          Cómo llegar (Google Maps)
+        </a>
+        <a href={`https://wa.me/${STORE_INFO.whatsappPrimary}`} target="_blank" rel="noopener noreferrer">
+          WhatsApp {STORE_INFO.whatsappPrimaryDisplay}
+        </a>
+        <a href={`tel:${STORE_INFO.phoneSecondaryTel}`}>
+          Llamar {STORE_INFO.whatsappSecondaryDisplay}
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <DialogsAndCart />
+
+  <script>
+    import '../scripts/app';
+  </script>
+</Layout>

@@ -1,0 +1,118 @@
+---
+import { Plus } from '@lucide/astro';
+import { type MenuItem, formatARS } from '../data/menu';
+
+interface Props {
+  item: MenuItem;
+}
+
+const { item } = Astro.props;
+const isSized = item.kind === 'sized';
+const needsCustomizer =
+  item.kind === 'sandwich' ||
+  item.kind === 'milanesa' ||
+  item.kind === 'pollo_guarn' ||
+  item.kind === 'pasta';
+---
+
+<article
+  class="menu-card"
+  id={`item-${item.id}`}
+  data-menu-item={item.id}
+  data-search-text={`${item.name} ${item.subtitle ?? ''} ${item.badge ?? ''}`.toLowerCase()}
+>
+  <div class="menu-card-top">
+    <div class="menu-card-info">
+      <div class="item-badge-row">
+        {item.badge && <span class="item-badge">{item.badge}</span>}
+        <span class="stock-badge">Sin stock hoy</span>
+      </div>
+      <h3 class="item-name">{item.name}</h3>
+      {item.subtitle && <p class="item-subtitle">{item.subtitle}</p>}
+    </div>
+
+    {
+      item.image && (
+        <button
+          type="button"
+          class="item-thumb-btn"
+          data-open-photo={item.image}
+          data-photo-caption={item.name}
+          aria-label={`Ampliar foto de ${item.name}`}
+        >
+          <img
+            src={item.image}
+            alt={item.name}
+            width="156"
+            height="156"
+            loading="lazy"
+          />
+        </button>
+      )
+    }
+  </div>
+
+  <div class="menu-card-actions">
+    {
+      isSized ? (
+        <div class="size-buttons">
+          <button
+            type="button"
+            class="btn-size-add"
+            data-action="quick-add-size"
+            data-item-id={item.id}
+            data-size="Chica"
+            aria-label={`Agregar ${item.name} Chica`}
+          >
+            <span class="size-meta">
+              <span class="size-label">Chica</span>
+              <span class="size-price" data-price-ch={item.id}>
+                {formatARS(item.priceCh ?? 0)}
+              </span>
+            </span>
+            <span class="add-plus-circle" aria-hidden="true">
+              <Plus size={14} stroke-width={2.8} />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="btn-size-add btn-size-add--grande"
+            data-action="quick-add-size"
+            data-item-id={item.id}
+            data-size="Grande"
+            aria-label={`Agregar ${item.name} Grande`}
+          >
+            <span class="size-meta">
+              <span class="size-label">Grande</span>
+              <span class="size-price" data-price-gr={item.id}>
+                {formatARS(item.priceGr ?? 0)}
+              </span>
+            </span>
+            <span class="add-plus-circle" aria-hidden="true">
+              <Plus size={14} stroke-width={2.8} />
+            </span>
+          </button>
+        </div>
+      ) : (
+        <>
+          <span class="single-price" data-price-single={item.id}>
+            {formatARS(item.price ?? 0)}
+          </span>
+          <button
+            type="button"
+            class="btn-item-add"
+            data-action={needsCustomizer ? 'customize' : 'quick-add'}
+            data-item-id={item.id}
+          >
+            <Plus size={15} stroke-width={2.6} />
+            <span>{needsCustomizer ? 'Elegir' : 'Agregar'}</span>
+            <span class="item-qty-badge" data-qty-badge={item.id} data-has-qty="false">
+              0
+            </span>
+          </button>
+        </>
+      )
+    }
+  </div>
+</article>

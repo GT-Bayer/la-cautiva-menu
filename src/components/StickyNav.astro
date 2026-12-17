@@ -1,0 +1,44 @@
+---
+import { Search, X } from '@lucide/astro';
+import { CATEGORIES } from '../data/menu';
+---
+
+<div class="sticky-controls" id="menu-start">
+  <div class="container sticky-controls-inner">
+    <div class="search-box">
+      <Search class="search-icon" size={18} stroke-width={2.2} />
+      <input
+        type="search"
+        id="menu-search-input"
+        class="search-input"
+        placeholder="Buscar pizza, fugazzeta, milanesa, bebida..."
+        autocomplete="off"
+        aria-label="Buscar en el menú"
+      />
+      <button
+        type="button"
+        id="menu-search-clear"
+        class="search-clear"
+        data-visible="false"
+        aria-label="Limpiar búsqueda"
+      >
+        <X size={15} stroke-width={2.5} />
+      </button>
+    </div>
+
+    <nav class="cat-nav" id="category-nav" aria-label="Categorías del menú">
+      {
+        CATEGORIES.map((cat, index) => (
+          <a
+            href={`#sec-${cat.id}`}
+            class="cat-pill"
+            data-cat-link={cat.id}
+            data-active={index === 0 ? 'true' : 'false'}
+          >
+            {cat.shortLabel}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</div>

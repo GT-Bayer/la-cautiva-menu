@@ -1,0 +1,90 @@
+---
+import { Plus, Minus } from '@lucide/astro';
+import { EMPANADA_FLAVORS, EMPANADA_PRICING, formatARS } from '../data/menu';
+---
+
+<div
+  class="empanadas-box"
+  data-search-text={`empanadas docena unidad ${EMPANADA_FLAVORS.map((f) => f.name).join(' ')}`.toLowerCase()}
+>
+  <div class="empanadas-pricing-bar">
+    <div class="emp-price-chips">
+      <span class="emp-chip">
+        C/U <strong data-emp-unit-display>{formatARS(EMPANADA_PRICING.unitPrice)}</strong>
+      </span>
+      <span class="emp-chip emp-chip--dozen">
+        Docena <strong data-emp-dozen-display>{formatARS(EMPANADA_PRICING.dozenPrice)}</strong>
+      </span>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button
+        type="button"
+        class="cat-pill"
+        id="btn-emp-half-dozen"
+        title="Suma 2 Carne, 2 Jamón y Queso y 2 Pollo"
+        style="display:inline-flex; align-items:center; gap:5px;"
+      >
+        <Plus size={14} stroke-width={2.5} />
+        <span>½ Docena clásica (6)</span>
+      </button>
+      <button
+        type="button"
+        class="cat-pill"
+        id="btn-emp-clear"
+        style="display:none;"
+      >
+        Vaciar
+      </button>
+    </div>
+  </div>
+
+  <div class="emp-progress-banner" id="emp-progress-banner">
+    <p class="emp-progress-text" id="emp-progress-text">
+      Tocá <strong>+</strong> en cada gusto para armar tus empanadas. Al llegar a 12 se aplica solo el precio de Docena.
+    </p>
+    <div class="emp-progress-track" aria-hidden="true">
+      <div class="emp-progress-fill" id="emp-progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="emp-flavors-grid">
+    {
+      EMPANADA_FLAVORS.map((flavor) => (
+        <div
+          class="emp-flavor-row"
+          data-emp-row={flavor.id}
+          data-active="false"
+        >
+          <div class="emp-flavor-name">
+            <span>{flavor.name}</span>
+            {flavor.badge && <span class="item-badge">{flavor.badge}</span>}
+          </div>
+
+          <div class="stepper">
+            <button
+              type="button"
+              class="stepper-btn"
+              data-emp-step="-1"
+              data-flavor-id={flavor.id}
+              aria-label={`Quitar una empanada de ${flavor.name}`}
+              disabled
+            >
+              <Minus size={15} stroke-width={2.6} />
+            </button>
+            <span class="stepper-val" data-emp-count={flavor.id}>0</span>
+            <button
+              type="button"
+              class="stepper-btn stepper-btn--plus"
+              data-emp-step="1"
+              data-flavor-id={flavor.id}
+              aria-label={`Sumar una empanada de ${flavor.name}`}
+            >
+              <Plus size={15} stroke-width={2.6} />
+            </button>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>

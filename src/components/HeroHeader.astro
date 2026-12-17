@@ -1,0 +1,162 @@
+---
+import { MapPin, Phone, Clock, Flame, Check, ChevronDown } from '@lucide/astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { STORE_INFO, formatARS } from '../data/menu';
+
+const showcaseItems = [
+  {
+    targetId: 'mil-napolitana',
+    tag: 'Estrella del local',
+    title: 'Milanesa Napolitana con Fritas',
+    priceLabel: formatARS(25000),
+    image: '/images/milanesa-napolitana.jpg',
+    isLcp: true,
+  },
+  {
+    targetId: 'fug-fugazzeta',
+    tag: 'Bien rellena',
+    title: 'Fugazzeta Clásica',
+    priceLabel: `Gr. ${formatARS(29000)}`,
+    image: '/images/fugazzeta-rellena.jpg',
+  },
+  {
+    targetId: 'piz-napolitana',
+    tag: 'Al molde',
+    title: 'Pizza Napolitana',
+    priceLabel: `Gr. ${formatARS(30000)}`,
+    image: '/images/pizza-napolitana.jpg',
+  },
+  {
+    targetId: 'san-completo',
+    tag: 'Recién horneado',
+    title: 'Sándwich en Pan de Pizza',
+    priceLabel: `Desde ${formatARS(22000)}`,
+    image: '/images/sandwich-pan-pizza.jpg',
+  },
+  {
+    targetId: 'fug-especial',
+    tag: 'Con morrones',
+    title: 'Fugazzeta Especial',
+    priceLabel: `Gr. ${formatARS(34000)}`,
+    image: '/images/fugazzeta-morrones.jpg',
+  },
+  {
+    targetId: 'piz-mixta',
+    tag: 'Clásica porteña',
+    title: 'Pizza Mixta / Muzzarella',
+    priceLabel: `Gr. ${formatARS(23000)}`,
+    image: '/images/pizza-mixta.jpg',
+  },
+];
+---
+
+<header class="site-hero">
+  <div class="container hero-inner">
+    <div class="hero-top-bar">
+      <div class="status-pill" id="store-status-pill" data-open="true">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="store-status-text">Consultando horario...</span>
+      </div>
+      <div class="sheets-sync-badge" id="sheets-sync-badge" data-visible="false">
+        <Check size={14} stroke-width={2.6} />
+        <span>Precios sincronizados</span>
+      </div>
+    </div>
+
+    <div class="hero-brand">
+      <h1 class="hero-title-sr">{STORE_INFO.name} — {STORE_INFO.tagline} en Liniers</h1>
+
+      <div class="hero-logo-coin" id="hero-logo-coin">
+        <img
+          src="/images/logo-la-cautiva.png"
+          alt="Logo La Cautiva - Pizzas, Minutas y Pastas"
+          width="962"
+          height="618"
+          fetchpriority="high"
+        />
+        <span class="coin-shine-layer" aria-hidden="true"></span>
+      </div>
+
+      <p class="hero-subtitle">
+        Clásica pizzería y casa de comidas de <strong>Liniers</strong>. Elegí tranquilo desde el celular y mandanos tu pedido armado directo al WhatsApp.
+      </p>
+
+      <div class="hero-info-chips">
+        <a
+          class="info-chip"
+          href={STORE_INFO.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MapPin size={15} stroke-width={2.2} />
+          <span>{STORE_INFO.address}, Liniers</span>
+        </a>
+        <a
+          class="info-chip info-chip--whatsapp"
+          href={`https://wa.me/${STORE_INFO.whatsappPrimary}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon size={16} />
+          <span>{STORE_INFO.whatsappPrimaryDisplay}</span>
+        </a>
+        <a class="info-chip" href={`tel:${STORE_INFO.phoneSecondaryTel}`}>
+          <Phone size={15} stroke-width={2.2} />
+          <span>{STORE_INFO.whatsappSecondaryDisplay}</span>
+        </a>
+      </div>
+
+      <details class="hours-details">
+        <summary>
+          <Clock size={15} stroke-width={2.2} />
+          <span>Ver horarios de atención</span>
+        </summary>
+        <div class="hours-details-body">
+          <div>• {STORE_INFO.hoursSummary.monSat}</div>
+          <div>• {STORE_INFO.hoursSummary.sunday}</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="hero-bottom-group">
+      <div class="showcase-strip-wrap" aria-label="Especialidades de la casa">
+        <div class="showcase-heading">
+          <span class="showcase-heading-label">
+            <Flame size={15} stroke-width={2.3} />
+            <span>Nuestros clásicos reales</span>
+          </span>
+        </div>
+        <div class="showcase-scroller">
+          {
+            showcaseItems.map((card) => (
+              <button
+                type="button"
+                class="showcase-card"
+                data-jump-item={card.targetId}
+                aria-label={`Ver ${card.title}`}
+              >
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  width="480"
+                  height="300"
+                  {...(card.isLcp ? { fetchpriority: 'high' } : { loading: 'lazy' })}
+                />
+                <div class="showcase-card-overlay">
+                  <span class="showcase-tag">{card.tag}</span>
+                  <p class="showcase-title">{card.title}</p>
+                  <span class="showcase-price">{card.priceLabel}</span>
+                </div>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <a href="#menu-start" class="hero-scroll-cue">
+        <span>Explorar toda la carta</span>
+        <ChevronDown size={17} stroke-width={2.5} />
+      </a>
+    </div>
+  </div>
+</header>

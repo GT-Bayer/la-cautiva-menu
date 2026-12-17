@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import { STORE_INFO } from '../data/menu';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${STORE_INFO.name} · Menú Digital | Pizzas, Minutas y Pastas en Liniers`,
+  description = `Mirá la carta actualizada de ${STORE_INFO.name} (${STORE_INFO.address}, Liniers). Pizzas al molde, fugazzetas rellenas, empanadas, milanesas y sándwiches en pan de pizza. Armá tu pedido directo por WhatsApp.`,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#180b0a" />
+
+    <!-- Open Graph / WhatsApp Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/milanesa-napolitana.jpg" />
+
+    <!-- Favicon inline SVG (gorro de chef + dorado La Cautiva) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236d1016' stroke='%23e5b33d' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ffd24c' text-anchor='middle'%3ELC%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Fraunces (porteño classic display) + Plus Jakarta Sans (clean high-legibility UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

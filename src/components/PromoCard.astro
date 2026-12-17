@@ -1,0 +1,44 @@
+---
+import { Plus } from '@lucide/astro';
+import { type MenuItem, formatARS } from '../data/menu';
+
+interface Props {
+  item: MenuItem;
+}
+
+const { item } = Astro.props;
+const needsEmpanadas = Boolean(item.promoEmpanadasCount);
+---
+
+<article
+  class="promo-ticket"
+  id={`item-${item.id}`}
+  data-menu-item={item.id}
+  data-search-text={`${item.name} ${item.subtitle ?? ''} promo ${item.promoNumber ?? ''}`.toLowerCase()}
+>
+  <div>
+    <div class="promo-top">
+      <span class="promo-number">Promo {item.promoNumber}</span>
+      {item.badge && <span class="promo-badge">{item.badge}</span>}
+    </div>
+    <h3 class="promo-title">{item.name}</h3>
+    {item.subtitle && <p class="promo-sub">{item.subtitle}</p>}
+  </div>
+
+  <div class="promo-bottom">
+    <span class="promo-price-tag" data-price-single={item.id}>
+      {formatARS(item.price ?? 0)}
+    </span>
+
+    <button
+      type="button"
+      class="btn-promo-add"
+      data-action={needsEmpanadas ? 'customize' : 'quick-add'}
+      data-item-id={item.id}
+    >
+      {!needsEmpanadas && <Plus size={16} stroke-width={2.6} />}
+      <span>{needsEmpanadas ? 'Elegir gustos' : 'Agregar'}</span>
+      <span class="item-qty-badge" data-qty-badge={item.id} data-has-qty="false">0</span>
+    </button>
+  </div>
+</article>
