@@ -706,36 +706,46 @@ button {
   background: linear-gradient(145deg, #221a19 0%, #171110 100%);
   color: var(--text-on-dark);
   border-radius: var(--radius-md);
-  border: 1.5px solid rgb(234 179 8 / 0.32);
+  border: 1.5px solid rgb(234 179 8 / 0.34);
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  box-shadow: var(--shadow-md);
   overflow: hidden;
+  filter: drop-shadow(0 6px 14px rgb(29 20 18 / 0.15));
+  /* True transparent semi-circular ticket notches */
+  -webkit-mask-image:
+    radial-gradient(circle 9px at 0 50%, transparent 9px, #000 9.5px),
+    radial-gradient(circle 9px at 100% 50%, transparent 9px, #000 9.5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 9px at 0 50%, transparent 9px, #000 9.5px),
+    radial-gradient(circle 9px at 100% 50%, transparent 9px, #000 9.5px);
+  mask-composite: intersect;
 }
 
-/* Subtle ticket side notches inspired by La Cautiva's original promo graphic */
+/* Golden border arc tracing each transparent notch seamlessly */
 .promo-ticket::before,
 .promo-ticket::after {
   content: '';
   position: absolute;
   top: 50%;
-  width: 16px;
-  height: 16px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
-  background: var(--bg-page);
+  background: transparent;
   transform: translateY(-50%);
-  border: 1.5px solid rgb(234 179 8 / 0.32);
+  border: 1.5px solid rgb(234 179 8 / 0.34);
+  pointer-events: none;
 }
 
 .promo-ticket::before {
-  left: -9px;
+  left: -12px;
 }
 
 .promo-ticket::after {
-  right: -9px;
+  right: -12px;
 }
 
 .promo-top {
